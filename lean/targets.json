@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-042626-CA1F-PascadiConjecture61EightReturnWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For \\(c\\in\\mathbb Z_{>0}\\), put \\(R=\\mathbb Z/c\\mathbb Z\\). Given \\(a_1,a_2\\in R^\\times\\) and real heights \\(1\\le H_1\\le H_2\\), let \\(N_8(c;a_1,a_2;H_1,H_2)\\) count ordered integer tuples \\((h_1,\\ldots,h_8)\\) with \\(|h_i|\\le H_1\\) at odd positions and \\(|h_i|\\le H_2\\) at even positions, satisfying\n\\[\nT^{a_1h_1}S T^{a_2h_2}S T^{a_1h_3}S T^{a_2h_4}S\nT^{a_1h_5}S T^{a_2h_6}S T^{a_1h_7}S T^{a_2h_8}S = I\n\\quad\\text{in }\\mathrm{PSL}_2(R).\n\\]\nIs it true that for every fixed \\(B\\ge 1\\) and every \\(\\varepsilon>0\\) there is a \\(C>0\\) such that whenever \\(H_2\\le Bc\\),\n\\[\nN_8(c;a_1,a_2;H_1,H_2)\n\\le Cc^\\varepsilon\\left(H_2^3+\\frac{(H_1H_2)^4}{c^3}\\right),\n\\]\nuniformly over \\(c,a_1,a_2,H_1,H_2\\)?\n\nFor the related prime-modulus subquestion, if \\(c=p\\) is prime and \\(H_1=H_2=H\\), does the uniform bound \\(C p^\\varepsilon(H^3+H^8/p^3)\\) hold for both units and \\(1\\le H\\le Bp\\)? This is a restriction of the displayed counting conjecture and suffices for the comparable counting windows in the balanced Type II application of §2.5.",
+          "title": "Pascadi’s Conjecture 6.1 for eight alternating return letters",
+          "value": "This upper bound would control the eighth return moment in Pascadi’s non-abelian amplification. Its prime-modulus balanced restriction supports the conditional Type II application of §2.5 near the length threshold p^{3/8}."
+        },
+        "zh": {
+          "statement": "对正整数 \\(c\\)，记 \\(R=\\mathbb Z/c\\mathbb Z\\)。给定两个单位 \\(a_1,a_2\\in R^\\times\\) 和实数高度 \\(1\\le H_1\\le H_2\\)，令 \\(N_8(c;a_1,a_2;H_1,H_2)\\) 为满足下式的有序整数八元组 \\((h_1,\\ldots,h_8)\\) 数目，其中奇数位置满足 \\(|h_i|\\le H_1\\)，偶数位置满足 \\(|h_i|\\le H_2\\)：\n\\[\nT^{a_1h_1}S T^{a_2h_2}S T^{a_1h_3}S T^{a_2h_4}S\nT^{a_1h_5}S T^{a_2h_6}S T^{a_1h_7}S T^{a_2h_8}S = I\n\\quad\\text{在 }\\mathrm{PSL}_2(R)\\text{ 中}.\n\\]\n对每个固定的 \\(B\\ge 1\\) 和每个 \\(\\varepsilon>0\\)，是否存在 \\(C>0\\)，使得只要 \\(H_2\\le Bc\\)，就对所有 \\(c,a_1,a_2,H_1,H_2\\) 一致地成立\n\\[\nN_8(c;a_1,a_2;H_1,H_2)\n\\le Cc^\\varepsilon\\left(H_2^3+\\frac{(H_1H_2)^4}{c^3}\\right)?\n\\]\n\n质数模数下还可以问，当 \\(c=p\\) 为质数且 \\(H_1=H_2=H\\) 时，是否对两个单位以及 \\(1\\le H\\le Bp\\) 一致成立上界 \\(Cp^\\varepsilon(H^3+H^8/p^3)\\)？这是上面计数猜想的特例，足以处理 §2.5 平衡 Type II 应用中长度可比的计数区间。",
+          "title": "Pascadi 猜想 6.1 的八字交替回返计数",
+          "value": "这一上界可控制 Pascadi 非阿贝尔放大法中的八阶回返矩。质数模数下的平衡特例支持第 2.5 节在长度阈值 p^{3/8} 附近给出的条件性 Type II 应用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexandru Pascadi"
+        ],
+        "locator": "§6, Conjecture 6.1 and (6.1)–(6.2) at q = 8. Median-range remark in §6 and prime-modulus application in §2.5.",
+        "path": "README.md",
+        "prior_credit": "Pascadi stated this specialization as part of Conjecture 6.2 in v1 (2025), renumbered 6.1 in v2. His Proposition 6.2 gives a six-letter upper bound and Appendix A proves the two- and four-letter cases and a general lower bound. TrureTuring’s fixed-middle and prime-cube upper bounds concern six letters. Kowalski, Michel and Sawin obtain bilinear estimates at a comparable prime-modulus length threshold.",
+        "revision": "06de3d24e6f969692be33c7264d7e72b5ee23960",
+        "sha256": "0e9ff39284c3fb94e5377a9c7829cae95cb8fd34361e571207d04c9904c2fa6c"
+      },
+      "state": "preparing",
+      "target_digest": "b203455a5541501cb12bf25b9842afaafe1f479ff750a8af8e23b33c60fd3408"
+    }
+  }
 }
