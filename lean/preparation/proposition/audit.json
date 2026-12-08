@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero letters give the factor S. Negative letters use ordinary integer reduction in the residue ring.",
+      "clause": "alternating-product",
+      "conclusion": "The product evaluates exactly the alternating word from equation (6.1) at q = 8.",
+      "definitions": "Multiplying T^x by S gives the matrix with rows (x, −1), (1, 0). List.ofFn and List.prod multiply the eight factors in index order.",
+      "dependencies": "Mathlib provides the special linear group, its matrix multiplication and the integer cast to ZMod c.",
+      "hypotheses": "Odd paper positions use a₁ and even ones use a₂. Lean indices start at zero, and integer entries are cast to ZMod c only to evaluate the product.",
+      "nonvacuity": "For every c and pair of units, the all-zero tuple gives S⁸ = I.",
+      "quantifiers": "The modulus is positive and the word uses both independent units for every indexed integer tuple.",
+      "scope_and_credit": "Pascadi v2 equation (3.18) supplies T and S, and equation (6.1) supplies the ordered word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulo eight the full center contains 3I and 5I as well as ±I. At modulus one the whole special linear group is trivial.",
+      "clause": "projective-identity",
+      "conclusion": "The filter tests equality to the identity in exactly the projective quotient of the source.",
+      "definitions": "The kernel of the quotient map is the full group center. Commuting with the two elementary unipotents forces a two-by-two matrix to be scalar, and determinant one forces its scalar to square to one. Each such scalar matrix is central.",
+      "dependencies": "The test uses Mathlib Subgroup.center and QuotientGroup.mk applied to the special linear group.",
+      "hypotheses": "Every factor has determinant one. The center description is valid over the residue ring including composite moduli.",
+      "nonvacuity": "The all-zero word always lies in the center and belongs to every admissible box.",
+      "quantifiers": "The identity test is applied to each word at every positive modulus.",
+      "scope_and_credit": "Pascadi v2 §3.4 equations (3.15) and (3.16) specify the full-center quotient and its scalar kernel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The box includes negative letters, zero, integral endpoints, and different integer tuples with equal residues. Nonintegral heights give exactly the floor intervals.",
+      "clause": "signed-integer-box",
+      "conclusion": "Every eligible ordered integer tuple is counted once when its word passes the filter.",
+      "definitions": "For integer h and a nonnegative real height H, |h| ≤ H holds exactly when −⌊H⌋ ≤ h ≤ ⌊H⌋. The dependent product finset enumerates integer tuples.",
+      "dependencies": "Mathlib supplies integer floors of real numbers, Finset.Icc, Fintype.piFinset and finite cardinality.",
+      "hypotheses": "The two heights are ordered and at least one. The unit parameters affect the product and leave the bounds on h unchanged.",
+      "nonvacuity": "When both heights are one, each coordinate ranges over −1, 0, 1 and the zero tuple returns.",
+      "quantifiers": "All eight labelled integer coordinates independently vary over their indicated intervals.",
+      "scope_and_credit": "Pascadi v2 equation (6.1) imposes inclusive bounds according to position parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint heights are included and c³ is positive. Modulus one contributes a bounded-size box for fixed B.",
+      "clause": "uniform-eight-letter-bound",
+      "conclusion": "The cast count is bounded above by C c^ε times the two terms of (6.2) specialized to eight letters.",
+      "definitions": "The exponents are (8−2)/2 = 3 and 8/2 = 4. The real power c^ε implements the uniform subpower factor of §3.1.",
+      "dependencies": "The frozen declaration independently elaborates as Prop under Lean 4.35.0 with the pinned Mathlib environment.",
+      "hypotheses": "The full domain is c > 0 and 1 ≤ H₁ ≤ H₂ ≤ Bc. A fixed B expresses the bounded ratio in the source.",
+      "nonvacuity": "For each positive c, the units (1, 1) and heights (1, 1) meet all parameter conditions at any allowed B.",
+      "quantifiers": "For every B ≥ 1 and ε > 0, choose C > 0 before c, both units and both heights.",
+      "scope_and_credit": "This is Pascadi’s q = 8 specialization of the all-positive-even-q conjecture, including its explicitly discussed median heights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The auxiliary statement includes p = 2. The paper’s strict asymptotic application is M ≍ N > p^(3/8+o(1)).",
+      "clause": "prime-equal-height-restriction",
+      "conclusion": "The main proposition implies this auxiliary proposition with the same constant at equal heights. The restriction supplies the comparable-window count for the prime application.",
+      "definitions": "Set c = p and H₁ = H₂ = H in the main proposition and rewrite (H⋅H)⁴ as H⁸.",
+      "dependencies": "The auxiliary uses the same count. Section 7.1 equation (7.1) and the following count use coefficients (a inverse, 1) and widths 2Hⱼ.",
+      "hypotheses": "Prime moduli are positive. For comparable counting heights the larger height supplies a containing equal-height box with the same bound up to constants.",
+      "nonvacuity": "For every prime, units (1, 1) and height one meet the hypotheses and the zero tuple returns.",
+      "quantifiers": "The auxiliary statement takes every prime, both units and all admitted equal heights after fixing B and ε and choosing C.",
+      "scope_and_credit": "Pascadi v2 §2.5 states the conditional application at q = 8 and credits the comparable bilinear threshold to Kowalski–Michel–Sawin, reference [33].",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "596eb3b59cd9d2941c272c40b22a4c12bff8cc0e09de674d7b3e6f4fe4f51e1a",
+  "repository": "lean4human/L4H-20261208-042626-CA1F-PascadiConjecture61EightReturnWords",
+  "reviewer_operation": "site-review-vgny809uV3bg1HWZO1GXPwfRzUTm_6xLWaknnYzTiTU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen Lean declaration and the bilingual statements preserve the complete q = 8 scope of (6.1) and (6.2). The full group center, signed integer box and dependence of the constant were checked directly against the fixed source. The prime application has the strict lengths M ≍ N > p^(3/8+o(1)); its counting restriction retains the arbitrary unit in §7.1. The cited six-letter upper bounds and the eight-letter lower bound leave the uniform eight-letter upper bound open on the checked evidence.",
+  "source_digest": "0e9ff39284c3fb94e5377a9c7829cae95cb8fd34361e571207d04c9904c2fa6c",
+  "target_id": "proposition"
+}
