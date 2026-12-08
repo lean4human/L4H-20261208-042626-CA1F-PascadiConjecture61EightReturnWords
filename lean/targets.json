@@ -24,6 +24,30 @@
           "value": "这一上界可控制 Pascadi 非阿贝尔放大法中的八阶回返矩。质数模数下的平衡特例支持第 2.5 节在长度阈值 p^{3/8} 附近给出的条件性 Type II 应用。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes modulus one, composite moduli with additional scalar centers, integral endpoints, and distinct tuples with congruent coordinates.",
+        "correspondence": {
+          "conclusion": "The proposed bound is C c^ε (H₂³ + (H₁H₂)⁴/c³) for the complete box. The auxiliary prime equal-height bound specializes it.",
+          "correspondence": "The five manuscript excerpts are accounted for by the matching frozen Lean fragments. The English Git manuscript and both language fields frozen by production express the same problem.",
+          "definitions": "The indexed product in (6.1) uses the matrices in (3.18) and the full center quotient in (3.15)–(3.16). The count uses the original signed integer tuples.",
+          "hypotheses": "All positive moduli, both residue-ring units, and both real heights in the fixed-ratio range 1 ≤ H₁ ≤ H₂ ≤ Bc are included. The constant depends on B and ε at fixed q = 8.",
+          "reviewer": "site-review-vgny809uV3bg1HWZO1GXPwfRzUTm_6xLWaknnYzTiTU",
+          "scope": "The all-even-length conjecture implies this specialization, which in turn implies the prime equal-height restriction. The median-range remark identifies where the fixed-length upper bound is especially relevant.",
+          "source_statement": "Alexandru Pascadi, arXiv:2511.08445v2 §6 Conjecture 6.1, (6.1)–(6.2) at q = 8, with the median-range remark Thmremarkx16.p2.1 and the conditional prime-modulus application in §2.5, S2.SS5.p2.1."
+        },
+        "dependencies": "The exact Git Target.lean independently elaborated with warnings as errors in Lean 4.35.0 using Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and all eight matching package revisions.",
+        "domains": "Positive natural moduli, real constants and heights, ordered integer coordinates, and the multiplicative unit group of ZMod c.",
+        "evidence": {
+          "audit_sha256": "3efc7e5fafae9bb9a3b823ce356271e46daf4d91a6ad6c0f3d69c71bebcdc743",
+          "owner_pull_request": 1,
+          "proposal_sha256": "596eb3b59cd9d2941c272c40b22a4c12bff8cc0e09de674d7b3e6f4fe4f51e1a"
+        },
+        "nonvacuity": "The parameters H₁ = H₂ = 1 and coefficients (1, 1) are always admissible, and the zero tuple has product S⁸ = I.",
+        "preparer": "site-publication-06de3d24e6f969692be33c7264d7e72b5ee23960",
+        "reviewer": "site-review-vgny809uV3bg1HWZO1GXPwfRzUTm_6xLWaknnYzTiTU",
+        "source_sha256": "0e9ff39284c3fb94e5377a9c7829cae95cb8fd34361e571207d04c9904c2fa6c",
+        "target_digest": "b203455a5541501cb12bf25b9842afaafe1f479ff750a8af8e23b33c60fd3408"
+      },
       "source": {
         "authors": [
           "Alexandru Pascadi"
@@ -34,7 +58,7 @@
         "revision": "06de3d24e6f969692be33c7264d7e72b5ee23960",
         "sha256": "0e9ff39284c3fb94e5377a9c7829cae95cb8fd34361e571207d04c9904c2fa6c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b203455a5541501cb12bf25b9842afaafe1f479ff750a8af8e23b33c60fd3408"
     }
   }
