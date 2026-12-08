@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "T^{a_1h_1}S T^{a_2h_2}S T^{a_1h_3}S T^{a_2h_4}S",
+      "id": "alternating-product",
+      "lean_fragment": "(List.ofFn fun i : Fin 8 =>\n    Pascadi.returnStep ((if i.val % 2 = 0 then (a₁ : ZMod c) else (a₂ : ZMod c)) *\n      (h i : ZMod c))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The projective group is the quotient of \\(\\mathrm{SL}_2(R)\\) by its full center \\(\\{\\gamma I:\\gamma\\in R,\\ \\gamma^2=1\\}\\).",
+      "id": "projective-identity",
+      "lean_fragment": "let project := QuotientGroup.mk' (Subgroup.center (Matrix.SpecialLinearGroup (Fin 2) (ZMod c)))\n  exact (box.filter fun h => project (Pascadi.eightReturnWord a₁ a₂ h) = 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(|h_i|\\le H_1\\) at odd positions and \\(|h_i|\\le H_2\\) at even positions",
+      "id": "signed-integer-box",
+      "lean_fragment": "let box := Fintype.piFinset fun i : Fin 8 =>\n    let height := if i.val % 2 = 0 then H₁ else H₂\n    Finset.Icc (-⌊height⌋ : ℤ) ⌊height⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\le Cc^\\varepsilon\\left(H_2^3+\\frac{(H_1H_2)^4}{c^3}\\right),",
+      "id": "uniform-eight-letter-bound",
+      "lean_fragment": "  ∀ (B ε : ℝ), 1 ≤ B → 0 < ε →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (c : ℕ), 0 < c → ∀ (a₁ a₂ : (ZMod c)ˣ) (H₁ H₂ : ℝ),\n        1 ≤ H₁ → H₁ ≤ H₂ → H₂ ≤ B * (c : ℝ) →\n        (Pascadi.eightReturnCount a₁ a₂ H₁ H₂ : ℝ) ≤\n          C * (c : ℝ) ^ ε * (H₂ ^ (3 : ℕ) +\n            (H₁ * H₂) ^ (4 : ℕ) / (c : ℝ) ^ (3 : ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if \\(c=p\\) is prime and \\(H_1=H_2=H\\), does the uniform bound \\(C p^\\varepsilon(H^3+H^8/p^3)\\) hold",
+      "id": "prime-equal-height-restriction",
+      "lean_fragment": "def Pascadi.primeBalancedEightReturnBound : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06de3d24e6f969692be33c7264d7e72b5ee23960",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the entire eight-letter upper-bound conjecture over arbitrary positive moduli and both units. Its prime equal-height restriction covers comparable counting windows by inclusion. Section 2.5 gives the conditional Type II application for lengths M ≍ N > p^(3/8+o(1)).",
+      "credit": "Alexandru Pascadi proposed the all-even-length bound as Conjecture 6.2 in v1 (2025), renumbered 6.1 in v2. His Lemma A.1 establishes q = 2 and 4, Lemma A.3 proves a lower bound, and Proposition 6.2 bounds six-letter returns. The cited TrureTuring declarations cover six-letter fibers and a restricted prime-cube range. Reference [33] credits Kowalski, Michel and Sawin for the comparable threshold in bilinear estimates.",
+      "motivation": "The eighth moment in Pascadi’s amplification method leads to a count of alternating words returning to the identity in the full projective quotient.",
+      "statement": "For \\(c\\in\\mathbb Z_{>0}\\), put \\(R=\\mathbb Z/c\\mathbb Z\\). Given \\(a_1,a_2\\in R^\\times\\) and real heights \\(1\\le H_1\\le H_2\\), let \\(N_8(c;a_1,a_2;H_1,H_2)\\) count ordered integer tuples \\((h_1,\\ldots,h_8)\\) with \\(|h_i|\\le H_1\\) at odd positions and \\(|h_i|\\le H_2\\) at even positions, satisfying\n\\[\nT^{a_1h_1}S T^{a_2h_2}S T^{a_1h_3}S T^{a_2h_4}S\nT^{a_1h_5}S T^{a_2h_6}S T^{a_1h_7}S T^{a_2h_8}S = I\n\\quad\\text{in }\\mathrm{PSL}_2(R).\n\\]\nIs it true that for every fixed \\(B\\ge 1\\) and every \\(\\varepsilon>0\\) there is a \\(C>0\\) such that whenever \\(H_2\\le Bc\\),\n\\[\nN_8(c;a_1,a_2;H_1,H_2)\n\\le Cc^\\varepsilon\\left(H_2^3+\\frac{(H_1H_2)^4}{c^3}\\right),\n\\]\nuniformly over \\(c,a_1,a_2,H_1,H_2\\)?\n\nFor the related prime-modulus subquestion, if \\(c=p\\) is prime and \\(H_1=H_2=H\\), does the uniform bound \\(C p^\\varepsilon(H^3+H^8/p^3)\\) hold for both units and \\(1\\le H\\le Bp\\)? This is a restriction of the displayed counting conjecture and suffices for the comparable counting windows in the balanced Type II application of §2.5.",
+      "title": "Pascadi’s Conjecture 6.1 for eight alternating return letters"
+    },
+    "zh": {
+      "contribution": "题目保留任意正模数和两个单位下的完整八字上界猜想。借助盒子包含关系，质数模数的等高限制足以控制高度可比的计数窗。原文 §2.5 的条件性 Type II 应用要求长度 M ≍ N > p^(3/8+o(1))。",
+      "credit": "Alexandru Pascadi 于 2025 年在 v1 猜想 6.2 提出全偶数字长上界，v2 编为猜想 6.1。其引理 A.1 证明 q = 2、4，引理 A.3 给出下界，命题 6.2 给出六字上界。所引 TrureTuring 声明分别处理六字固定中间纤维和质数立方模数的限定范围。文献 [33] 的可比双线性估计阈值归功于 Kowalski、Michel 和 Sawin。",
+      "motivation": "Pascadi 的放大法用交替字母在完整中心商中回返恒等元的计数来估计八阶矩。",
+      "statement": "对正整数 \\(c\\)，记 \\(R=\\mathbb Z/c\\mathbb Z\\)。给定两个单位 \\(a_1,a_2\\in R^\\times\\) 和实数高度 \\(1\\le H_1\\le H_2\\)，令 \\(N_8(c;a_1,a_2;H_1,H_2)\\) 为满足下式的有序整数八元组 \\((h_1,\\ldots,h_8)\\) 数目，其中奇数位置满足 \\(|h_i|\\le H_1\\)，偶数位置满足 \\(|h_i|\\le H_2\\)：\n\\[\nT^{a_1h_1}S T^{a_2h_2}S T^{a_1h_3}S T^{a_2h_4}S\nT^{a_1h_5}S T^{a_2h_6}S T^{a_1h_7}S T^{a_2h_8}S = I\n\\quad\\text{在 }\\mathrm{PSL}_2(R)\\text{ 中}.\n\\]\n对每个固定的 \\(B\\ge 1\\) 和每个 \\(\\varepsilon>0\\)，是否存在 \\(C>0\\)，使得只要 \\(H_2\\le Bc\\)，就对所有 \\(c,a_1,a_2,H_1,H_2\\) 一致地成立\n\\[\nN_8(c;a_1,a_2;H_1,H_2)\n\\le Cc^\\varepsilon\\left(H_2^3+\\frac{(H_1H_2)^4}{c^3}\\right)?\n\\]\n\n质数模数下还可以问，当 \\(c=p\\) 为质数且 \\(H_1=H_2=H\\) 时，是否对两个单位以及 \\(1\\le H\\le Bp\\) 一致成立上界 \\(Cp^\\varepsilon(H^3+H^8/p^3)\\)？这是上面计数猜想的特例，足以处理 §2.5 平衡 Type II 应用中长度可比的计数区间。",
+      "title": "Pascadi 猜想 6.1 的八字交替回返计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-042626-CA1F-PascadiConjecture61EightReturnWords",
+  "review_scope": {
+    "boundary_cases": "The domain includes modulus one, composite moduli with additional scalar centers, integral endpoints, and distinct tuples with congruent coordinates.",
+    "correspondence": {
+      "conclusion": "The proposed bound is C c^ε (H₂³ + (H₁H₂)⁴/c³) for the complete box. The auxiliary prime equal-height bound specializes it.",
+      "correspondence": "The five manuscript excerpts are accounted for by the matching frozen Lean fragments. The English Git manuscript and both language fields frozen by production express the same problem.",
+      "definitions": "The indexed product in (6.1) uses the matrices in (3.18) and the full center quotient in (3.15)–(3.16). The count uses the original signed integer tuples.",
+      "hypotheses": "All positive moduli, both residue-ring units, and both real heights in the fixed-ratio range 1 ≤ H₁ ≤ H₂ ≤ Bc are included. The constant depends on B and ε at fixed q = 8.",
+      "reviewer": "site-review-vgny809uV3bg1HWZO1GXPwfRzUTm_6xLWaknnYzTiTU",
+      "scope": "The all-even-length conjecture implies this specialization, which in turn implies the prime equal-height restriction. The median-range remark identifies where the fixed-length upper bound is especially relevant.",
+      "source_statement": "Alexandru Pascadi, arXiv:2511.08445v2 §6 Conjecture 6.1, (6.1)–(6.2) at q = 8, with the median-range remark Thmremarkx16.p2.1 and the conditional prime-modulus application in §2.5, S2.SS5.p2.1."
+    },
+    "dependencies": "The exact Git Target.lean independently elaborated with warnings as errors in Lean 4.35.0 using Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and all eight matching package revisions.",
+    "domains": "Positive natural moduli, real constants and heights, ordered integer coordinates, and the multiplicative unit group of ZMod c.",
+    "nonvacuity": "The parameters H₁ = H₂ = 1 and coefficients (1, 1) are always admissible, and the zero tuple has product S⁸ = I.",
+    "preparer": "site-publication-06de3d24e6f969692be33c7264d7e72b5ee23960",
+    "reviewer": "site-review-vgny809uV3bg1HWZO1GXPwfRzUTm_6xLWaknnYzTiTU",
+    "source_sha256": "0e9ff39284c3fb94e5377a9c7829cae95cb8fd34361e571207d04c9904c2fa6c",
+    "target_digest": "b203455a5541501cb12bf25b9842afaafe1f479ff750a8af8e23b33c60fd3408"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexandru Pascadi"
+    ],
+    "locator": "§6, Conjecture 6.1 and (6.1)–(6.2) at q = 8. Median-range remark in §6 and prime-modulus application in §2.5.",
+    "path": "README.md",
+    "prior_credit": "Pascadi stated this specialization as part of Conjecture 6.2 in v1 (2025), renumbered 6.1 in v2. His Proposition 6.2 gives a six-letter upper bound and Appendix A proves the two- and four-letter cases and a general lower bound. TrureTuring’s fixed-middle and prime-cube upper bounds concern six letters. Kowalski, Michel and Sawin obtain bilinear estimates at a comparable prime-modulus length threshold.",
+    "revision": "06de3d24e6f969692be33c7264d7e72b5ee23960",
+    "sha256": "0e9ff39284c3fb94e5377a9c7829cae95cb8fd34361e571207d04c9904c2fa6c"
+  },
+  "source_digest": "0e9ff39284c3fb94e5377a9c7829cae95cb8fd34361e571207d04c9904c2fa6c",
+  "sources": {
+    "README.md": {
+      "sha256": "0e9ff39284c3fb94e5377a9c7829cae95cb8fd34361e571207d04c9904c2fa6c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\n/-- The matrix of the letter `T^x S` in (3.18) and (6.1). -/\ndef Pascadi.returnStep {c : ℕ} (x : ZMod c) : Matrix.SpecialLinearGroup (Fin 2) (ZMod c) :=\n  ⟨!![x, -1; 1, 0], by simp [Matrix.det_fin_two]⟩\n\n/-- Zero-based positions alternate the two coefficients beginning with `a₁`. -/\ndef Pascadi.eightReturnWord {c : ℕ} (a₁ a₂ : (ZMod c)ˣ) (h : Fin 8 → ℤ) :\n    Matrix.SpecialLinearGroup (Fin 2) (ZMod c) :=\n  (List.ofFn fun i : Fin 8 =>\n    Pascadi.returnStep ((if i.val % 2 = 0 then (a₁ : ZMod c) else (a₂ : ZMod c)) *\n      (h i : ZMod c))).prod\n\n/-- Count ordered integer tuples in the two inclusive signed intervals, using\nthe quotient of `SL₂(ZMod c)` by its full center as in (3.15). -/\nnoncomputable def Pascadi.eightReturnCount {c : ℕ} (a₁ a₂ : (ZMod c)ˣ)\n    (H₁ H₂ : ℝ) : ℕ := by\n  classical\n  let box := Fintype.piFinset fun i : Fin 8 =>\n    let height := if i.val % 2 = 0 then H₁ else H₂\n    Finset.Icc (-⌊height⌋ : ℤ) ⌊height⌋\n  let project := QuotientGroup.mk' (Subgroup.center (Matrix.SpecialLinearGroup (Fin 2) (ZMod c)))\n  exact (box.filter fun h => project (Pascadi.eightReturnWord a₁ a₂ h) = 1).card\n\n/-- Conjecture 6.1 with eight letters. The bound is uniform after fixing the\npositive exponent loss `ε` and the fixed upper ratio `B`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (B ε : ℝ), 1 ≤ B → 0 < ε →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (c : ℕ), 0 < c → ∀ (a₁ a₂ : (ZMod c)ˣ) (H₁ H₂ : ℝ),\n        1 ≤ H₁ → H₁ ≤ H₂ → H₂ ≤ B * (c : ℝ) →\n        (Pascadi.eightReturnCount a₁ a₂ H₁ H₂ : ℝ) ≤\n          C * (c : ℝ) ^ ε * (H₂ ^ (3 : ℕ) +\n            (H₁ * H₂) ^ (4 : ℕ) / (c : ℝ) ^ (3 : ℕ))\n\n/-- The prime-modulus, equal-height case associated with the balanced Type II\napplication in §2.5 and the unit coefficients in (7.1). -/\ndef Pascadi.primeBalancedEightReturnBound : Prop :=\n  ∀ (B ε : ℝ), 1 ≤ B → 0 < ε →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (p : ℕ), p.Prime → ∀ (a₁ a₂ : (ZMod p)ˣ) (H : ℝ),\n        1 ≤ H → H ≤ B * (p : ℝ) →\n        (Pascadi.eightReturnCount a₁ a₂ H H : ℝ) ≤\n          C * (p : ℝ) ^ ε * (H ^ (3 : ℕ) + H ^ (8 : ℕ) / (p : ℝ) ^ (3 : ℕ))\n",
+    "state": "preparing",
+    "target_digest": "b203455a5541501cb12bf25b9842afaafe1f479ff750a8af8e23b33c60fd3408"
+  },
+  "target_id": "proposition"
+}
